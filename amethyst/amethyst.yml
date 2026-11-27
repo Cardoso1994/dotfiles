@@ -1,0 +1,225 @@
+# Amethyst config, modelled on ../sway/config
+#
+# Lives in ~/dotfiles/amethyst; ~/.config/amethyst is a symlink to it.
+# Amethyst reads ~/.amethyst.yml first, then ~/.config/amethyst/amethyst.yml,
+# so keep ~/.amethyst.yml absent. Changes need a relaunch (mod2 + r).
+#
+# Reference: https://github.com/ianyh/Amethyst/blob/development/docs/configuration-files.md
+# Built-in defaults: https://github.com/ianyh/Amethyst/blob/development/Amethyst/default.amethyst
+# Every default command is redefined or disabled below, so no built-in
+# binding survives on a key this file reuses.
+
+###############################################################################
+##########################      MODIFIERS   ###################################
+###############################################################################
+# sway used $mod = Super (Cmd). On macOS Cmd+letter belongs to the apps
+# (Cmd+H/W/N/F/...), so Option stands in for $mod. Option is also the accent
+# key on the US layout: Option+e/n/i/u/` are dead keys (é ñ ê ü è), so those
+# letters are never bound with mod1/mod2 here. The mods mirror sway:
+#   mod1 = $mod          focus, layouts
+#   mod2 = $mod+Shift    move / swap, throw to space, float, reload
+#   mod3 = $mod+Ctrl     resize
+mod1:
+  - option
+mod2:
+  - option
+  - shift
+mod3:
+  - option
+  - control
+
+###############################################################################
+##########################      LAYOUTS     ###################################
+###############################################################################
+# fullscreen: one window at a time, cycle with mod1 + h/l. This is the
+#             "reguilete" (sway: workspace_layout tabbed) for the laptop.
+# two-pane:   main window left, the others share the right pane with one
+#             visible at a time (sway: split + a tabbed container).
+# tall:       main window left, the others stacked as rows on the right.
+layouts:
+  - fullscreen
+  - two-pane
+  - tall
+
+cycle-layout:                 # sway $mod+space was focus mode_toggle
+  mod: mod1
+  key: space
+cycle-layout-backward: false
+select-fullscreen-layout:     # sway $mod+f fullscreen / $mod+w tabbed
+  mod: mod1
+  key: f
+select-two-pane-layout:       # sway $mod+w/e (Option+e is the é dead key)
+  mod: mod1
+  key: w
+select-tall-layout:
+  mod: mod1
+  key: t
+select-wide-layout: false
+select-column-layout: false
+display-current-layout:      # Option+i is the ê dead key
+  mod: mod1
+  key: o
+
+###############################################################################
+##########################      FOCUS / MOVE   ################################
+###############################################################################
+# sway: $mod+h/l focus left/right (and tab prev/next), $mod+Shift+h/l move.
+# Amethyst orders windows in a ring, so h/l walk it both ways and wrap
+# (sway: focus_wrapping force).
+focus-ccw:
+  mod: mod1
+  key: h
+focus-cw:
+  mod: mod1
+  key: l
+focus-main:
+  mod: mod1
+  key: k
+swap-ccw:
+  mod: mod2
+  key: h
+swap-cw:
+  mod: mod2
+  key: l
+swap-main:
+  mod: mod1
+  key: enter
+
+###############################################################################
+##########################      RESIZE      ###################################
+###############################################################################
+# sway: $mod+Ctrl+h/j/k/l resize. Amethyst resizes the main pane only.
+shrink-main:
+  mod: mod3
+  key: h
+expand-main:
+  mod: mod3
+  key: l
+increase-main:                # one more window in the main pane
+  mod: mod3
+  key: k
+decrease-main:
+  mod: mod3
+  key: j
+
+###############################################################################
+##########################      SCREENS     ###################################
+###############################################################################
+# sway: $mod+m focus output right. Amethyst moves the window, not the
+# workspace, with mod2 + m/','.
+focus-screen-cw:
+  mod: mod1
+  key: m
+focus-screen-ccw:            # Option+n is the ñ dead key
+  mod: mod1
+  key: ','
+swap-screen-cw:
+  mod: mod2
+  key: m
+swap-screen-ccw:
+  mod: mod2
+  key: ','
+focus-screen-1: false
+focus-screen-2: false
+focus-screen-3: false
+focus-screen-4: false
+focus-screen-5: false
+throw-screen-1: false
+throw-screen-2: false
+throw-screen-3: false
+throw-screen-4: false
+throw-screen-5: false
+
+# The mouse jumps to the focused window, so focus lands on the right screen
+# (sway: mouse_warping). Largely incompatible with focus-follows-mouse.
+mouse-follows-focus: true
+
+###############################################################################
+##########################      SPACES      ###################################
+###############################################################################
+# sway: $mod+Shift+N moves the window to workspace N and follows it.
+# Switching Spaces itself ($mod+N) is a macOS shortcut, not Amethyst: set
+# System Settings > Keyboard > Keyboard Shortcuts > Mission Control >
+# "Switch to Desktop N" to Option+N.
+throw-space-1:
+  mod: mod2
+  key: '1'
+throw-space-2:
+  mod: mod2
+  key: '2'
+throw-space-3:
+  mod: mod2
+  key: '3'
+throw-space-4:
+  mod: mod2
+  key: '4'
+throw-space-5:
+  mod: mod2
+  key: '5'
+throw-space-6:
+  mod: mod2
+  key: '6'
+throw-space-7:
+  mod: mod2
+  key: '7'
+throw-space-8:
+  mod: mod2
+  key: '8'
+throw-space-9:
+  mod: mod2
+  key: '9'
+throw-space-10:
+  mod: mod2
+  key: '0'
+throw-space-left:
+  mod: mod2
+  key: left
+throw-space-right:
+  mod: mod2
+  key: right
+
+###############################################################################
+##########################      FLOATING / TILING   ###########################
+###############################################################################
+toggle-float:                 # sway $mod+Shift+space floating toggle
+  mod: mod2
+  key: space
+toggle-tiling:
+  mod: mod2
+  key: t
+enable-tiling: false
+disable-tiling: false
+reevaluate-windows:
+  mod: mod1
+  key: z
+toggle-focus-follows-mouse:
+  mod: mod2
+  key: x
+relaunch-amethyst:            # sway $mod+Shift+r reload
+  mod: mod2
+  key: r
+
+# Apps that float (sway for_window ... floating enable; Slack was in the
+# scratchpad). Bundle ids checked with: osascript -e 'id of app "Slack"'
+floating:
+  - com.tinyspeck.slackmacgap
+  - com.1password.1password
+  - com.apple.systempreferences
+  - com.apple.calculator
+  - com.apple.ActivityMonitor
+  - com.apple.archiveutility
+
+# sway floating_modifier: drag to swap tiled windows, drag edges to resize.
+mouse-swaps-windows: true
+mouse-resizes-windows: true
+
+###############################################################################
+##########################      GAPS        ###################################
+###############################################################################
+# sway: gaps inner 4, gaps outer 4
+window-margins: true
+window-margin-size: 4
+screen-padding-left: 4
+screen-padding-right: 4
+screen-padding-top: 4
+screen-padding-bottom: 4
