@@ -21,7 +21,11 @@ import sys
 import time
 
 GUARD_ENV = "KIRO_WORKER_ACTIVE"
-ROLE_AGENTS = {"reviewer": "cc-reviewer", "bulk": "cc-bulk"}
+ROLE_AGENTS = {
+    "reviewer": "cc-reviewer",
+    "bulk": "cc-bulk",
+    "docs": "cc-docs-reviewer",
+}
 MODEL_ALLOWLIST = frozenset({
     "claude-haiku-5.5",
     "claude-sonnet-5.5",
