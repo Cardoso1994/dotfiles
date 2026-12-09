@@ -11,7 +11,7 @@
   "tools": ["*"],
   "toolAliases": {},
   "allowedTools": [],
-  "resources": [],
+  "resources": ["file:///Users/marco.cardoso/dotfiles/claude/personas/avahi-engineer.md"],
   "toolsSettings": {},
   "includeMcpJson": true,
   "model": null,
